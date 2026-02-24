@@ -40,24 +40,18 @@ public class UserView extends VerticalLayout
    {
       String un = txfUN.getValue();
       String pw = txfPW.getValue();
-      System.out.println("11111111111111111");
 
       // validation check
       if(un==null || pw==null || un.length()<6)
-      {
-         System.out.println("222222222222222222");
          return;
-      }
-      
+
       try
       {
          userService.insertUser(new User(un, pw));
          Notification.show("User inserted OK!", 3000, Position.MIDDLE);
-         System.out.println("33333333333333333333");
       }
       catch(Exception exp)
       {
-         System.out.println("44444444444444444444");
          exp.printStackTrace();
          // update user by notification for this error
          Notification.show("User NOT inserted! " + exp.getMessage(), 5000, Position.MIDDLE);
